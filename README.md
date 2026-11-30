@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Basil Chacko Mathew**, a Data Scientist focused on applied AI, machine learning, analytics, automation, and generative AI.
 
-**Live website:** https://basilcm.github.io/MyPage/
+**Live website:** https://basilchackomathew.com
 
 ## About
 
