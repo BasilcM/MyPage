@@ -67,11 +67,11 @@
 
     <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/cover.jpg" alt="BizBot Studio: your data, your business bot" width="960" height="540"></figure>
 
-    <div class="links"><a href="/bizbot/">Try the live demo</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install it (free)</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
+    <div class="links"><a href="/bizbot/">Try the free trial</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install it (free)</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
 
     <p>A bakery, a clinic or a travel agent answers the same twenty questions every day. When are you open? Do you deliver? How much is this? Can I cancel? A chatbot could answer most of them, but the owner usually can't write code, doesn't want another monthly subscription, and doesn't want their data locked into someone else's platform.</p>
     <p>So I set myself a brief: someone who can't code pastes in the AI key they already have, uploads their documents, and gets a bot on their website or WhatsApp. It should learn from conversations, show them what customers ask, and never fall over because of a technical problem they can't understand.</p>
-    <p>The result is <strong>BizBot Studio</strong>. It's free, open source, and runs on your own machine or server. The <a href="/bizbot/">live demo</a> runs entirely in your browser on a made-up bakery, so you can click through everything below.</p>
+    <p>The result is <strong>BizBot Studio</strong>. It's free, open source, and runs on your own machine or server. The <a href="/bizbot/">free trial</a> runs entirely in your browser on a made-up bakery, so you can click through everything below.</p>
 
     <h2>The surprise: "fine-tune it with my API key" mostly doesn't exist</h2>
     <p>My first plan was simple: take the user's OpenAI, Claude or Gemini key, build a dataset from their documents, and fine-tune the model. When I checked what the providers offer today, that plan fell apart. The Claude API has no fine-tuning. OpenAI announced in May 2026 that it's winding down its fine-tuning platform, which is closed to new users. Gemini fine-tuning needs Vertex AI, not just an API key.</p>
@@ -84,7 +84,7 @@
     <blockquote>Facts belong in documents, rules belong in memory, and only style belongs in the model's weights.</blockquote>
 
     <h2>A walkthrough</h2>
-    <p>Every screenshot below is from the real app running in demo mode on <em>Malabar Bakes</em>, a fictional bakery in Bengaluru.</p>
+    <p>Every screenshot below is from the real app, in its trial version, running on <em>Malabar Bakes</em>, a fictional bakery in Bengaluru.</p>
 
     <p><strong>1. Connect a model.</strong> Pick a provider and a model, paste a key, and BizBot tests it before saving. Keys are encrypted at rest and never sent back to the browser. Missing a model? Tap <em>Request a model</em> and it goes to your admin.</p>
     <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/01-connect.jpg" alt="Choosing a provider and model in BizBot Studio" width="1280" height="800" loading="lazy"><figcaption>Providers and models are tap-to-choose cards. The list is managed by the platform admin.</figcaption></figure>
@@ -136,7 +136,7 @@
 cd bizbot-studio
 bash setup.sh          # Windows: powershell -ExecutionPolicy Bypass -File setup.ps1</pre>
     <p>The script prints the start command and puts your admin tokens in <code>.env</code>. There's also a Dockerfile and a Docker Compose file if you prefer containers.</p>
-    <div class="links"><a href="/bizbot/">Try the live demo</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install guide</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
+    <div class="links"><a href="/bizbot/">Try the free trial</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install guide</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
 
     <h2>What's next</h2>
     <ul>
