@@ -12,7 +12,7 @@
   <meta property="og:title" content="I built an AI job-search copilot that refuses to lie on your resume">
   <meta property="og:description" content="Truthwright is a free, open-source Claude plugin for job hunting. Here's a real walkthrough, screenshots included.">
   <meta property="og:url" content="https://basilchackomathew.com/blog/truthwright/">
-  <meta property="og:image" content="https://basilchackomathew.com/blog/truthwright/img/cover.webp">
+  <meta property="og:image" content="https://basilchackomathew.com/blog/truthwright/img/cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-12-13">
   <!-- Google Analytics: page views and scroll engagement only -->
@@ -65,7 +65,7 @@
     <p class="subtitle">Truthwright is a free, open-source Claude plugin. Here's a real walkthrough with a made-up candidate, from resume to interview prep.</p>
     <p class="meta">Basil Chacko Mathew · December 13, 2026 · 7 min read</p>
 
-    <figure><img src="img/cover.webp" alt="Truthwright: AI job search that doesn't lie for you" width="960" height="540"></figure>
+    <figure><img src="img/cover.jpg" alt="Truthwright: AI job search that doesn't lie for you" width="960" height="540"></figure>
 
     <p>Job hunting has turned into a volume game. You find a posting, rewrite your resume for it, write a cover letter, fill the same form fields again, and then try to remember who you were supposed to follow up with. AI tools promise to help, but many of them "help" by padding your resume with skills you don't have and numbers you never achieved.</p>
     <p>That bothered me. A resume is a list of claims, and an interviewer will ask about every one of them. So I built the copilot I wanted for myself: one that does the repetitive work but never invents a single fact.</p>
@@ -78,38 +78,38 @@
 
     <h2>A real walkthrough</h2>
     <p>To show how it works, I invented a candidate: <strong>Arjun Nair</strong>, a data scientist from Kochi with about four years of experience. Every screenshot below is from a real Claude chat. The jobs it found were real postings at the time; Arjun is not real.</p>
-    <figure><img src="img/02-resume.webp" alt="Arjun Nair's sample resume" width="720" height="569" loading="lazy"><figcaption>Arjun's resume: two roles, an AWS certification, the usual data science stack.</figcaption></figure>
+    <figure><img src="img/02-resume.jpg" alt="Arjun Nair's sample resume" width="720" height="569" loading="lazy"><figcaption>Arjun's resume: two roles, an AWS certification, the usual data science stack.</figcaption></figure>
 
     <h2>Step 1: Add it to Claude</h2>
     <p>In the Claude app, open the directory, search for <strong>Truthwright</strong> and add it. That's the whole install.</p>
-    <figure><img src="img/01-add.webp" alt="Truthwright in Claude's plugin directory" width="720" height="182" loading="lazy"></figure>
+    <figure><img src="img/01-add.jpg" alt="Truthwright in Claude's plugin directory" width="720" height="182" loading="lazy"></figure>
 
     <h2>Step 2: Set up your profile once</h2>
     <p>Attach your resume and say, in plain words, what you're looking for: roles, locations, salary, notice period, whether you need a visa.</p>
-    <figure><img src="img/03-setup.webp" alt="The setup message with the resume attached" width="555" height="255" loading="lazy"></figure>
+    <figure><img src="img/03-setup.jpg" alt="The setup message with the resume attached" width="555" height="255" loading="lazy"></figure>
     <p>In about a minute it built Arjun's profile and his master resume. It kept every bullet exactly as written, and it noticed that the resume was marked as a sample for a fictional person, so it said so instead of pretending otherwise.</p>
-    <figure><img src="img/04-profile.webp" alt="The saved profile and the master resume" width="960" height="481" loading="lazy"><figcaption>The profile on the left, the master resume on the right.</figcaption></figure>
+    <figure><img src="img/04-profile.jpg" alt="The saved profile and the master resume" width="960" height="481" loading="lazy"><figcaption>The profile on the left, the master resume on the right.</figcaption></figure>
 
     <h2>Step 3: Find fresh jobs, scored honestly</h2>
     <p>Then I just asked: <em>"Find me fresh Data Scientist and ML Engineer jobs that match my profile."</em> It searched about 60 listings, removed duplicates, dropped anything older than 48 hours, and scored what was left.</p>
-    <figure><img src="img/05-jobs.webp" alt="Three real job postings with fit scores and reasons" width="625" height="590" loading="lazy"><figcaption>One good match (80) and two poor ones, each with what's missing.</figcaption></figure>
+    <figure><img src="img/05-jobs.jpg" alt="Three real job postings with fit scores and reasons" width="625" height="590" loading="lazy"><figcaption>One good match (80) and two poor ones, each with what's missing.</figcaption></figure>
     <p>This is the part I care about most. It didn't flatter Arjun. HP's role scored 80; the other two scored 55 and 45, and it explained exactly why: missing Kubernetes, missing reinforcement learning, a pay range below his target.</p>
 
     <h2>Step 4: Get the application pack</h2>
     <p><em>"Get me ready for job #1."</em> That one message produced a tailored resume as PDF and Word, a fit report, a short LinkedIn note for a recruiter, and a cheat sheet for the application form.</p>
-    <figure><img src="img/06-tailored.webp" alt="The tailored resume PDF" width="720" height="644" loading="lazy"><figcaption>The tailored resume: same facts, reordered and reworded for the HP posting.</figcaption></figure>
+    <figure><img src="img/06-tailored.jpg" alt="The tailored resume PDF" width="720" height="644" loading="lazy"><figcaption>The tailored resume: same facts, reordered and reworded for the HP posting.</figcaption></figure>
     <p>Keyword coverage went from 38% to 48%. That sounds modest, and it should: the remaining keywords were skills Arjun doesn't have. A separate reviewer agent then checked the tailored resume against the master resume and confirmed nothing was made up.</p>
     <p>My favourite moment came next. Before Arjun applied, it flagged a real inconsistency in his resume:</p>
-    <figure><img src="img/07-checks.webp" alt="The checks it runs before you submit" width="625" height="465" loading="lazy"><figcaption>"Your years of experience don't match": his dates add up to about 5.5 years, but his summary says 4.</figcaption></figure>
+    <figure><img src="img/07-checks.jpg" alt="The checks it runs before you submit" width="625" height="465" loading="lazy"><figcaption>"Your years of experience don't match": his dates add up to about 5.5 years, but his summary says 4.</figcaption></figure>
     <p>That's exactly the kind of thing a recruiter notices and a keyword-stuffing tool never would.</p>
 
     <h2>Step 5: Track it and follow up</h2>
     <p><em>"I applied to job #1 today."</em> It moved the job to <strong>Applied</strong> and set a follow-up reminder for a week later, and offered to draft the follow-up message when that day comes.</p>
-    <figure><img src="img/08-tracker.webp" alt="The application tracker with a follow-up date" width="625" height="545" loading="lazy"></figure>
+    <figure><img src="img/08-tracker.jpg" alt="The application tracker with a follow-up date" width="625" height="545" loading="lazy"></figure>
 
     <h2>Step 6: Prepare for the interview</h2>
     <p>When the interview comes, it researches the company, writes a short pitch using only facts from your resume, and lists the questions you're likely to get, each with an answer outline built from your real projects.</p>
-    <figure><img src="img/09-interview.webp" alt="Interview prep with likely questions and answer outlines" width="590" height="551" loading="lazy"></figure>
+    <figure><img src="img/09-interview.jpg" alt="Interview prep with likely questions and answer outlines" width="590" height="551" loading="lazy"></figure>
 
     <h2>How it's built</h2>
     <p>Truthwright is a Claude plugin made of plain-text skills and agents, so it's easy to read and change:</p>
