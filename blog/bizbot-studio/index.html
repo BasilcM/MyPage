@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1729">
+  <title>I built a no-code chatbot builder that fixes itself (with permission) | Basil Chacko Mathew</title>
+  <meta name="description" content="BizBot Studio is a free, open-source, no-code business chatbot builder: bring your own OpenAI, Claude or Gemini key, upload your documents, set rules, and deploy to a website or WhatsApp. A walkthrough, the architecture, and what I learned about fine-tuning and self-repair.">
+  <meta name="author" content="Basil Chacko Mathew">
+  <link rel="canonical" href="https://basilchackomathew.com/blog/bizbot-studio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="I built a no-code chatbot builder that fixes itself (with permission)">
+  <meta property="og:description" content="BizBot Studio: bring your own AI key, upload your business data, and put a bot on your website or WhatsApp. Live demo, walkthrough and architecture.">
+  <meta property="og:url" content="https://basilchackomathew.com/blog/bizbot-studio/">
+  <meta property="og:image" content="https://basilchackomathew.com/blog/bizbot-studio/img/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-14">
+  <!-- Google Analytics: page views and scroll engagement only -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-856PXBX84Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-856PXBX84Y');
+  </script>
+  <style>
+    :root{--ink:#10243a;--muted:#536579;--line:#dce5ed;--paper:#f5f8fb;--navy:#0b1729;--teal:#36d1c2;--link:#126b70}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font:18px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--link)}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(11,23,41,.96);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+    .navrow{width:min(1120px,calc(100% - 40px));margin:auto;min-height:64px;display:flex;align-items:center;justify-content:space-between}
+    .brand{text-decoration:none;font-weight:800;letter-spacing:.06em;color:#fff}
+    .brand span{color:var(--teal)}
+    .back{color:#d5dfeb;text-decoration:none;font-size:14px}
+    .back:hover{color:#fff}
+    article{width:min(720px,calc(100% - 40px));margin:56px auto 80px}
+    .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#167d82;font-weight:800;margin:0 0 12px}
+    h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}
+    .subtitle{font-size:21px;color:var(--muted);line-height:1.5;margin:0 0 22px}
+    .meta{font-size:15px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+    h2{font-size:27px;line-height:1.25;letter-spacing:-.02em;margin:44px 0 12px}
+    p{margin:0 0 20px}
+    ul,ol{margin:0 0 22px;padding-left:24px}
+    li{margin-bottom:8px}
+    figure{margin:30px 0}
+    figure img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:auto}
+    figcaption{font-size:15px;color:var(--muted);text-align:center;margin-top:10px}
+    blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:4px solid var(--teal);font-size:21px;line-height:1.5}
+    code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+    pre{background:var(--navy);color:#e6eef6;border-radius:10px;padding:16px 18px;overflow-x:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:16px;color:var(--muted)}
+    .links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 24px}
+    .links a{border:1px solid #167d82;border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:700;font-size:15px}
+    footer{background:#07111f;color:#b8c6d5;padding:20px 0;font-size:14px}
+    footer p{width:min(1120px,calc(100% - 40px));margin:auto}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="navrow"><a class="brand" href="/">BCM<span>.</span></a><a class="back" href="/#writing">← All writing</a></div></header>
+
+  <article>
+    <p class="kicker">Building with AI · Open source</p>
+    <h1>I built a no-code chatbot builder that fixes itself (with permission)</h1>
+    <p class="subtitle">BizBot Studio lets a small business bring its own AI key, upload its documents, and put a bot on its website or WhatsApp. Here's how it works, what I got wrong about fine-tuning, and how it repairs itself without breaking.</p>
+    <p class="meta">Basil Chacko Mathew · December 14, 2026 · 8 min read</p>
+
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/cover.jpg" alt="BizBot Studio: your data, your business bot" width="960" height="540"></figure>
+
+    <div class="links"><a href="/bizbot/">Try the live demo</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install it (free)</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
+
+    <p>A bakery, a clinic or a travel agent answers the same twenty questions every day. When are you open? Do you deliver? How much is this? Can I cancel? A chatbot could answer most of them, but the owner usually can't write code, doesn't want another monthly subscription, and doesn't want their data locked into someone else's platform.</p>
+    <p>So I set myself a brief: someone who can't code pastes in the AI key they already have, uploads their documents, and gets a bot on their website or WhatsApp. It should learn from conversations, show them what customers ask, and never fall over because of a technical problem they can't understand.</p>
+    <p>The result is <strong>BizBot Studio</strong>. It's free, open source, and runs on your own machine or server. The <a href="/bizbot/">live demo</a> runs entirely in your browser on a made-up bakery, so you can click through everything below.</p>
+
+    <h2>The surprise: "fine-tune it with my API key" mostly doesn't exist</h2>
+    <p>My first plan was simple: take the user's OpenAI, Claude or Gemini key, build a dataset from their documents, and fine-tune the model. When I checked what the providers offer today, that plan fell apart. The Claude API has no fine-tuning. OpenAI announced in May 2026 that it's winding down its fine-tuning platform, which is closed to new users. Gemini fine-tuning needs Vertex AI, not just an API key.</p>
+    <p>It turned out to be a blessing, because fine-tuning was the wrong tool anyway. A fine-tuned model memorises facts badly, can't tell you where an answer came from, and has to be retrained every time a price changes. So BizBot uses three layers, each doing what it's good at:</p>
+    <ol>
+      <li><strong>Knowledge</strong> comes from retrieval over your documents (RAG). Prices and opening hours are read fresh for every question, and every answer cites its source.</li>
+      <li><strong>Behaviour</strong> comes from plain-language rules, stored as memory and applied from the very next message.</li>
+      <li><strong>Style</strong> comes from optional fine-tuning of an open-weight model with LoRA, on your own GPU, for tone and format only.</li>
+    </ol>
+    <blockquote>Facts belong in documents, rules belong in memory, and only style belongs in the model's weights.</blockquote>
+
+    <h2>A walkthrough</h2>
+    <p>Every screenshot below is from the real app running in demo mode on <em>Malabar Bakes</em>, a fictional bakery in Bengaluru.</p>
+
+    <p><strong>1. Connect a model.</strong> Pick a provider and a model, paste a key, and BizBot tests it before saving. Keys are encrypted at rest and never sent back to the browser. Missing a model? Tap <em>Request a model</em> and it goes to your admin.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/01-connect.jpg" alt="Choosing a provider and model in BizBot Studio" width="1280" height="800" loading="lazy"><figcaption>Providers and models are tap-to-choose cards. The list is managed by the platform admin.</figcaption></figure>
+
+    <p><strong>2. Upload your data.</strong> PDF, Word, Excel, CSV, text or Markdown. Spreadsheet rows keep their column names, so "650" stays "price: 650" and the bot knows what it means. Files marked <em>internal</em> are for staff only, and customers can never see them.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/02-data.jpg" alt="Uploaded documents with public and internal visibility" width="1280" height="800" loading="lazy"><figcaption>Three sample files: an FAQ, a menu spreadsheet and staff-only notes.</figcaption></figure>
+
+    <p><strong>3. Test it like a customer.</strong> Answers come from your documents, with sources. Switch to staff view and the same question can use internal notes too.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/03-chat.jpg" alt="Test chat answering delivery, price and staff discount questions" width="1280" height="800" loading="lazy"><figcaption>Customer questions answered from the FAQ and menu. The staff discount only shows in staff view.</figcaption></figure>
+
+    <p><strong>4. Add rules, no retraining.</strong> "Always mention free delivery above Rs 800" takes effect on the next message.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/04-rules.jpg" alt="Rules and memory page" width="1280" height="800" loading="lazy"><figcaption>Rules are plain sentences the bot reads on every message.</figcaption></figure>
+
+    <p><strong>5. Build a dataset and train.</strong> The model reads your documents and writes realistic customer questions with answers. You approve them, then start a training job and get a notification when it's done. The job measures, for real, how often retrieval finds each answer. The fine-tuning step itself is clearly labelled <em>simulated</em> unless the server has a GPU and the LoRA packages.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/05-train.jpg" alt="Generated question and answer pairs with a finished training job" width="1280" height="800" loading="lazy"><figcaption>Twelve examples generated from the menu and FAQ, approved, and a finished training job.</figcaption></figure>
+
+    <p><strong>6. Put it where customers are.</strong> One line of script adds a chat bubble to any website. For WhatsApp, enter your Meta app details and the webhook is verified and signature-checked. Meta allows business-specific assistants on the WhatsApp Business Platform (support, orders, bookings), and this bot only answers from one business's data.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/06-channels.jpg" alt="Website widget embed code and WhatsApp settings" width="1280" height="800" loading="lazy"><figcaption>The website widget is one line; WhatsApp needs four values from your Meta app.</figcaption></figure>
+
+    <p><strong>7. See what customers ask.</strong> The dashboard shows conversations, response time, helpful/wrong feedback, top topics, and the questions the bot couldn't answer. Those are exactly the documents you should write next.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/07-dashboard.jpg" alt="Dashboard with stats, unanswered questions and conversation log" width="1280" height="800" loading="lazy"><figcaption>"Do you sell bicycles?" lands in <em>Couldn't answer</em>, which tells the owner what's missing.</figcaption></figure>
+
+
+    <h2>Learning from conversations, safely</h2>
+    <p>"It keeps learning" sounds great until you remember that anyone can chat with the bot, so letting it retrain itself on raw chat means anyone can teach it lies. In BizBot, customers mark answers helpful or wrong, and an admin promotes good answers into the training dataset with one click. The bot learns from conversations, but a human decides what counts as true.</p>
+
+    <h2>Errors people can understand, and repairs that ask first</h2>
+    <p>The hardest requirement was this one: if a package is missing or something fails, the app should fix itself, ask permission first, and never break. Here's how that works.</p>
+    <ul>
+      <li><strong>One error shape everywhere.</strong> Every failure becomes a calm dialog with a plain message, a hint, and an error id for the admin. Stack traces never reach the user, and an unexpected crash is caught and logged while the app keeps running.</li>
+      <li><strong>Explain with AI.</strong> Any error can be explained by the connected model in plain words. The AI may only <em>suggest</em> a fix from a fixed allow-list. It never runs a command.</li>
+      <li><strong>Missing packages switch off one feature, not the app.</strong> If Word support isn't installed, uploading a .docx says so and offers <em>Ask admin to install it</em>.</li>
+    </ul>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/08-error.jpg" alt="Friendly error dialog with AI explanation and an install request button" width="1280" height="800" loading="lazy"><figcaption>A missing package, explained in plain language, with a one-click request to the admin.</figcaption></figure>
+
+    <p>The platform admin sees the request in <strong>System health</strong> and approves it. The app then installs only the pinned packages for that feature into its own environment (never with sudo), imports them in a fresh process to prove they work, and compares the package checker's report before and after. If the install introduced a problem, everything it added is removed again. No restart is needed.</p>
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/09-system.jpg" alt="System health page with feature status and an install request" width="1280" height="800" loading="lazy"><figcaption>System health: what's working, what's switched off, and pending install requests.</figcaption></figure>
+
+    <figure><img src="https://basilchackomathew.com/blog/bizbot-studio/img/10-installed.jpg" alt="Notification that Word support was installed and checked" width="1280" height="800" loading="lazy"><figcaption>After approval: installed, checked, and working, with no restart.</figcaption></figure>
+
+    <p>Two real bugs turned up while I tested this, and both were worth finding. First, after I removed a package from the server, the running app still reported it as installed, because Python had already loaded it into memory; the check now confirms the files still exist on disk. Second, my safety check rejected a perfectly good install because the server already had two unrelated package conflicts. It now only fails on problems the install itself introduced.</p>
+    <p>An app can't install the language it's written in while it's running, so missing Python is handled one step earlier: <code>setup.sh</code> (macOS and Linux) and <code>setup.ps1</code> (Windows) check for Python 3.11+, <strong>ask before installing it</strong>, and keep everything in a private environment so your system stays untouched.</p>
+
+    <h2>Who controls which models</h2>
+    <p>Model names change every few months, and you don't want every user typing them in by hand. A platform admin manages the catalog: which providers exist, which models are on, and how to reach them. Users pick from that list or request something new. Approving a new provider adds it as an OpenAI-compatible endpoint, which covers Groq, Mistral, DeepSeek, OpenRouter or a local Ollama. Only the admin can set a provider's address, and it must be HTTPS, so a user can't make the server call internal machines.</p>
+
+    <h2>Install it</h2>
+    <pre>git clone https://github.com/BasilcM/bizbot-studio
+cd bizbot-studio
+bash setup.sh          # Windows: powershell -ExecutionPolicy Bypass -File setup.ps1</pre>
+    <p>The script prints the start command and puts your admin tokens in <code>.env</code>. There's also a Dockerfile and a Docker Compose file if you prefer containers.</p>
+    <div class="links"><a href="/bizbot/">Try the live demo</a><a href="https://github.com/BasilcM/bizbot-studio#install" target="_blank" rel="noopener">Install guide</a><a href="https://github.com/BasilcM/bizbot-studio" target="_blank" rel="noopener">Source on GitHub</a></div>
+
+    <h2>What's next</h2>
+    <ul>
+      <li>Embedding search with pgvector next to keyword search, for fuzzier questions.</li>
+      <li>Serving the LoRA adapter as a model you can pick once training finishes.</li>
+      <li>Telegram and Instagram, and handing a WhatsApp chat to a human.</li>
+      <li>Accounts for several businesses on one server, with usage limits.</li>
+    </ul>
+    <p>BizBot Studio is an early version: the core flow is tested, but the live OpenAI, Claude, Gemini and WhatsApp connections still need testing with real accounts. If you try it, I'd love to hear what breaks. Open an issue on GitHub.</p>
+    <p class="note">Malabar Bakes and its data are fictional and exist only for the demo. Provider details are as of December 2026 and change often.</p>
+  </article>
+
+  <footer><p>© 2026 Basil Chacko Mathew · <a href="/" style="color:#b8c6d5">basilchackomathew.com</a></p></footer>
+</body>
+</html>
